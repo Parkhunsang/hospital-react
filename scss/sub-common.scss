@@ -1,0 +1,213 @@
+/* ==========================================
+   Sub-Common CSS (모든 서브페이지 공통 비주얼 & 레이아웃)
+   ========================================== */
+@use "variables" as *;
+.subpage-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding-top: clamp(160px, calc(9.72vw + 113px), 230px);
+  padding-bottom: clamp(80px, calc(9.72vw + 33px), 150px);
+  overflow: hidden;
+}
+
+.subpage-hero__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(32px, 3.89vw + 13px, 60px);
+  width: 100%;
+}
+
+.subpage-hero__title {
+  @include text-display;
+  color: $color-white;
+}
+
+.subpage-hero__title--english {
+  @include typo($font-2xl, 400, $line-height-heading, $letter-spacing-wide);
+  color: $color-text-white-subtle;
+}
+
+.disease-text-wrap {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.section-title::before {
+  position: absolute;
+  top: -12px;
+  left: 0;
+  z-index: 2;
+  width: 50px;
+  height: 4px;
+  background-color: $color-tertiary;
+  content: "";
+}
+
+/* Disease Navigation Component (질환 페이지 공통 탭 네비게이션) */
+.disease-nav {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: $space-xs;
+  gap: $space-xs;
+  box-sizing: border-box;
+  border-radius: $radius-pill;
+  background-color: $color-bg-light;
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: $space-xs $space-md;
+    min-height: 38px;
+    padding: 0 $space-md;
+    border-radius: $radius-pill;
+    @include text-btn;
+    color: $color-text-dark;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+    cursor: pointer;
+  }
+}
+
+.disease-nav__item--active .disease-nav__link,
+.disease-nav__link--active {
+  background-color: $color-tertiary;
+  color: $color-white;
+}
+
+.disease-nav__item--active .disease-nav__link:hover,
+.disease-nav__link--active:hover {
+  color: $color-white;
+}
+
+.disease-overview.container {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, calc(11.11vw - 13px), 80px);
+}
+
+.causes {
+  background-color: $color-bg-light;
+}
+
+.causes__wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: $color-white;
+  border-radius: $radius-xl;
+  overflow: hidden;
+
+  @media (max-width: $breakpoint-tablet) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.causes-text__wrapper {
+  padding: clamp(20px, 3vw + 6px, 42px) clamp(24px, 3.8vw + 7px, 52px);
+}
+
+.causes-text__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.causes-text__item {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+  padding: $space-md 0;
+  border-bottom: 1px solid $color-border;
+
+  &:last-child {
+    border-bottom: none;
+  }
+  &::before {
+    content: "";
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: url("../disease/disease_assets/check.svg") no-repeat center
+      center $color-primary;
+  }
+}
+
+.causes-text__desc {
+  @include text-body-base;
+  color: $color-text-dark;
+}
+
+.causes-image__wrap {
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+
+  @media (max-width: $breakpoint-tablet) {
+    aspect-ratio: 16 / 9;
+  }
+}
+/* 대표 증상 */
+.symptoms {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: clamp(24px, calc(5.5vw - 18px), 48px);
+  align-items: start;
+
+  @media (max-width: $breakpoint-desktop) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.symptoms__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
+  column-gap: 24px;
+  row-gap: clamp(20px, calc(12vw - 72px), 72px);
+
+  @media (max-width: $breakpoint-desktop) {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 20px;
+  }
+}
+
+.symptoms__card {
+  background-color: $color-white;
+  border-radius: $radius-md;
+  overflow: hidden;
+  box-shadow: $shadow-md;
+}
+
+.symptoms__img-wrapper {
+  aspect-ratio: 16 / 10; // 또는 4 / 3
+  width: 100%;
+}
+
+.symptoms__img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.symptoms__text {
+  padding: $space-ml $space-lg;
+  @include text-body-base;
+  color: $color-text-dark;
+  @media (max-width: $breakpoint-tablet) {
+    padding: $space-md;
+  }
+}
+
+.treatment {
+  position: relative;
+  overflow: hidden;
+  background-color: #f9fbfd;
+}

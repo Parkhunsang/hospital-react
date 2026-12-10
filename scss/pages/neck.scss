@@ -1,0 +1,54 @@
+@use "../variables" as *;
+
+.subpage-hero--neck {
+  @include hero-overlay("../../disease/disease_assets/background_neck.jpg");
+}
+
+.neck-compare__image-wrap {
+  max-width: 762px;
+  margin: 0 auto;
+}
+
+.neck-compare__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.neck-compare__table-wrap {
+  overflow-x: auto;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+}
+
+.neck-compare__table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.neck-compare__th {
+  padding: $space-md $space-lg;
+  background-color: $color-primary;
+  @include text-body-lg;
+  color: $color-white;
+}
+
+.neck-compare__td {
+  padding: $space-md $space-lg;
+  border-bottom: 1px solid $color-border;
+  @include text-body-md;
+  color: $color-text-dark;
+}
+
+.neck-compare__row:last-child .neck-compare__td {
+  border-bottom: none;
+}
+
+.neck-compare__row:last-child .neck-compare__th--row {
+  border-bottom: none;
+}
+
+.causes-image__neck {
+  background-image: url("../../disease/disease_assets/neck_disk__cuase.jpg");
+}

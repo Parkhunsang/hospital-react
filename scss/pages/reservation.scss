@@ -1,0 +1,248 @@
+@use "../variables" as *;
+
+/* Subpage Hero - Start */
+.subpage-hero--reservation {
+  @include hero-overlay(
+    "../../reservation/reservation_assets/background_reservation.jpg"
+  );
+}
+/* Subpage Hero - End */
+
+/* 입력폼 시작 */
+.reservation .section-head--left {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.reservation__banner {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 460px;
+  padding: clamp(36px, 5vw, 64px) clamp(24px, 5vw, 68px);
+  border-radius: $radius-xl;
+  background: url("../../reservation/reservation_assets/reserv_input_back.png")
+    no-repeat center center;
+  background-size: cover;
+  box-shadow: $shadow-lg;
+}
+
+.reservation__input-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 600px;
+  @media (max-width: $breakpoint-large-tablet) {
+    width: 100%;
+  }
+}
+
+.reservation .card-title {
+  color: $color-white;
+}
+
+.reservation__field-group {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: $space-lg;
+  @media (max-width: $breakpoint-small) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.reservation__input,
+.reservation__select {
+  height: 54px;
+  padding: 0 $space-ml;
+  border: 1px solid transparent;
+  border-radius: $radius-sm;
+  background-color: rgba($color-text-dark, 0.2);
+  @include text-body-md;
+  color: $color-white;
+  transition: border-color 0.2s ease;
+}
+
+.reservation__input::placeholder {
+  color: $color-text-white-subtle;
+}
+
+.reservation__select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  background-size: 16px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.reservation__select option {
+  background-color: $color-white;
+  color: $color-text-dark;
+}
+
+.reservation__submit-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 54px;
+  padding: 0 $space-lg;
+  border-radius: $radius-sm;
+  background-color: $color-secondary;
+  @include text-btn;
+  color: $color-white;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+  &:hover {
+    background-color: $color-primary;
+  }
+}
+
+.reservation__agreement {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.reservation__agreement-item {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: $space-sm;
+}
+
+.reservation__agreement-label {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-xs;
+  height: 36px;
+  padding: $space-2xs $space-md;
+  border: 1px solid $color-border;
+  border-radius: $radius-pill;
+  @include text-caption;
+  color: $color-white;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+  cursor: pointer;
+}
+
+.reservation__agreement-box {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 14px;
+  height: 14px;
+}
+
+.reservation__agreement-box::before {
+  width: 9px;
+  height: 5px;
+  margin-top: -2px;
+  border-bottom: 1.5px solid $color-text-white-subtle;
+  border-left: 1.5px solid $color-text-white-subtle;
+  transform: rotate(-45deg);
+  content: "";
+}
+
+.reservation__agreement-label:has(.reservation__agreement-input:checked) {
+  border-color: $color-white;
+  background-color: $color-secondary;
+  font-weight: 700;
+}
+
+.reservation__privacy-btn {
+  background: transparent;
+  @include text-caption;
+  color: $color-text-white-subtle;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* 입력폼 끝 */
+
+/* 예약 채널 시작 */
+.channel .container {
+  display: flex;
+  justify-content: space-between;
+  gap: clamp(32px, 5vw, 80px);
+
+  @media (max-width: $breakpoint-desktop) {
+    flex-direction: column;
+  }
+}
+
+.channel__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-ml;
+  flex: 1;
+
+  @media (max-width: $breakpoint-large-tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: $breakpoint-small) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.channel__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: $space-2xl $space-ml $space-xl;
+  border-radius: $radius-lg;
+  background-color: rgba($color-secondary, 0.15);
+}
+
+.channel__title {
+  @include text-body-lg;
+  color: $color-text-dark;
+}
+
+.channel__icon-wrap {
+  width: 64px;
+  height: 64px;
+}
+
+.channel__icon-wrap--kakao + .channel__btn {
+  background-color: #fee500;
+}
+.channel__icon-wrap--naver + .channel__btn {
+  background-color: #68b984;
+}
+
+.channel__icon {
+  width: 100%;
+  height: 100%;
+}
+
+.channel__icon-stroke {
+  stroke: $color-secondary;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.channel__phone {
+  height: 38px;
+  @include typo($font-lg, 800, 38px, $letter-spacing-normal);
+  color: $color-text-dark;
+}
+
+.channel__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 $space-ml;
+  border-radius: $radius-pill;
+  text-align: center;
+  @include text-btn;
+  color: $color-text-dark;
+}
+/* 예약 채널 끝 */

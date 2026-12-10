@@ -1,0 +1,275 @@
+@charset "UTF-8";
+/* Subpage Hero - Start */
+.subpage-hero--reservation {
+  background-color: #1b2d5a;
+  background-image: linear-gradient(135deg, rgba(15, 26, 60, 0.85) 0%, rgba(10, 19, 41, 0.9) 100%), url("../../reservation/reservation_assets/background_reservation.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+/* Subpage Hero - End */
+/* 입력폼 시작 */
+.reservation .section-head--left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.reservation__banner {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 460px;
+  padding: clamp(36px, 5vw, 64px) clamp(24px, 5vw, 68px);
+  border-radius: 24px;
+  background: url("../../reservation/reservation_assets/reserv_input_back.png") no-repeat center center;
+  background-size: cover;
+  box-shadow: 0 12px 30px rgba(27, 45, 90, 0.08);
+}
+
+.reservation__input-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 600px;
+}
+@media (max-width: 960px) {
+  .reservation__input-wrap {
+    width: 100%;
+  }
+}
+
+.reservation .card-title {
+  color: #fff;
+}
+
+.reservation__field-group {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 24px;
+}
+@media (max-width: 640px) {
+  .reservation__field-group {
+    grid-template-columns: 1fr;
+  }
+}
+
+.reservation__input,
+.reservation__select {
+  height: 54px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background-color: rgba(34, 34, 34, 0.2);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #fff;
+  transition: border-color 0.2s ease;
+}
+
+.reservation__input::-moz-placeholder {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.reservation__input::placeholder {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.reservation__select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  background-size: 16px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+       appearance: none;
+}
+
+.reservation__select option {
+  background-color: #fff;
+  color: #222;
+}
+
+.reservation__submit-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 54px;
+  padding: 0 24px;
+  border-radius: 8px;
+  background-color: #2f5fa7;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.reservation__submit-btn:hover {
+  background-color: #1b2d5a;
+}
+
+.reservation__agreement {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reservation__agreement-item {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12px;
+}
+
+.reservation__agreement-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 4px 16px;
+  border: 1px solid #eef2f6;
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: #fff;
+  transition: border-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+}
+
+.reservation__agreement-box {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 14px;
+  height: 14px;
+}
+
+.reservation__agreement-box::before {
+  width: 9px;
+  height: 5px;
+  margin-top: -2px;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-left: 1.5px solid rgba(255, 255, 255, 0.85);
+  transform: rotate(-45deg);
+  content: "";
+}
+
+.reservation__agreement-label:has(.reservation__agreement-input:checked) {
+  border-color: #fff;
+  background-color: #2f5fa7;
+  font-weight: 700;
+}
+
+.reservation__privacy-btn {
+  background: transparent;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 입력폼 끝 */
+/* 예약 채널 시작 */
+.channel .container {
+  display: flex;
+  justify-content: space-between;
+  gap: clamp(32px, 5vw, 80px);
+}
+@media (max-width: 1200px) {
+  .channel .container {
+    flex-direction: column;
+  }
+}
+
+.channel__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  flex: 1;
+}
+@media (max-width: 960px) {
+  .channel__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 640px) {
+  .channel__list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.channel__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 20px 32px;
+  border-radius: 16px;
+  background-color: rgba(47, 95, 167, 0.15);
+}
+
+.channel__title {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #222;
+}
+
+.channel__icon-wrap {
+  width: 64px;
+  height: 64px;
+}
+
+.channel__icon-wrap--kakao + .channel__btn {
+  background-color: #fee500;
+}
+
+.channel__icon-wrap--naver + .channel__btn {
+  background-color: #68b984;
+}
+
+.channel__icon {
+  width: 100%;
+  height: 100%;
+}
+
+.channel__icon-stroke {
+  stroke: #2f5fa7;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.channel__phone {
+  height: 38px;
+  font-size: 1.125rem;
+  font-weight: 800;
+  line-height: 38px;
+  letter-spacing: 0;
+  color: #222;
+}
+
+.channel__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 20px;
+  border-radius: 9999px;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #222;
+}
+
+/* 예약 채널 끝 */

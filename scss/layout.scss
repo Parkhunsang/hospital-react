@@ -1,0 +1,506 @@
+@use "variables" as *;
+@use "gnb";
+@use "drawer";
+@use "lnb";
+/* ==========================================
+   Layout CSS (헤더, 푸터, 전역 레이아웃 컨테이너)
+   ========================================== */
+
+/* 전역 레이아웃 컨테이너 및 섹션 */
+.section {
+  padding: clamp(60px, calc(8.33vw + 20px), 120px) 0;
+} //480px ~ 1200px
+.container {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* ==========================================
+   Header Navigation Layout (헤더 상단바 레이아웃)
+   ========================================== */
+.topbar {
+  position: fixed;
+  top: 12px;
+  left: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 80px;
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+
+  // 스크롤 다운일 때, 스크롤 업일 때
+  &.topbar--up,
+  &.topbar--top {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+  &.topbar--down {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-120%);
+    pointer-events: none;
+    transition-delay: 0s, 0s, 0.3s;
+  }
+  // 헤더 로고
+  &__logo {
+    display: flex;
+    align-items: center;
+    &-img {
+      width: auto;
+      height: 52px;
+      object-fit: cover;
+    }
+  }
+  // 헤더 브랜딩 텍스트
+  &__brand {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    flex-shrink: 0;
+  }
+  // 헤더 액션 버튼
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+
+    @media (max-width: $breakpoint-large-tablet) {
+      display: none;
+    }
+  }
+}
+
+.topbar__nav_wrap {
+  position: relative;
+  overflow: hidden;
+  width: min(1200px, calc(100% - 40px));
+  height: 80px;
+  padding: 0 $space-lg;
+  border-radius: $space-lg;
+  background-color: $color-nav-bg;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: $shadow-lg;
+  transition: height 0.3s ease-in-out;
+
+  &.is-open {
+    height: 350px;
+  }
+}
+
+.topbar__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 80px;
+}
+
+.topbar__hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: $space-xs;
+  background-color: transparent;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+  &:hover {
+    border-color: rgba($color-focus-dark, 0.6);
+    background-color: rgba($color-focus-dark, 0.15);
+  }
+  @media (max-width: $breakpoint-large-tablet) {
+    display: flex;
+  }
+}
+
+.topbar__hamburger-line {
+  width: 22px;
+  height: 2px;
+  border-radius: $radius-xs;
+  background-color: $color-white;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease,
+    background-color 0.3s ease;
+
+  // 햄버거 메뉴 3개 막대기 활성화
+  .topbar__hamburger--active & {
+    &:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    &:nth-child(2) {
+      opacity: 0;
+    }
+    &:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+  }
+}
+
+/* ==========================================
+   Footer Layout (푸터 레이아웃 전체 스타일)
+   ========================================== */
+.footer {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 86px 0 50px;
+  background: linear-gradient(135deg, #071527 0%, #0c203b 50%, #061120 100%);
+  color: $color-white;
+
+  @media (max-width: $breakpoint-tablet) {
+    padding: 60px 0 40px;
+  }
+}
+
+.footer__watermark {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  z-index: 0;
+  width: 100%;
+  font-size: clamp(40px, 8vw, 120px);
+  font-weight: 800;
+  line-height: $line-height-none;
+  letter-spacing: $letter-spacing-wide;
+  color: rgba($color-white, 0.02);
+  text-align: center;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  user-select: none;
+  pointer-events: none;
+}
+
+.footer__inner {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  width: min(1200px, calc(100% - 48px));
+}
+
+.footer__brand {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: $space-xl;
+  border-bottom: 1px solid rgba($color-border, 0.5);
+
+  @media (max-width: $breakpoint-tablet) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.footer__brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+}
+
+.footer__brand-logo {
+  width: auto;
+  height: 40px;
+  filter: brightness(0) invert(1);
+}
+
+.footer__brand-tagline {
+  padding-left: $space-md;
+  border-left: 1px solid rgba($color-border, 0.5);
+  @include text-body-md;
+  color: $color-text-white-subtle;
+}
+
+.footer__info {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: $space-xl;
+
+  @media (max-width: $breakpoint-desktop) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: $breakpoint-tablet) {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.footer__card {
+  display: flex;
+  flex-direction: column;
+  padding: $space-ml $space-lg;
+  border-radius: $radius-lg;
+  background-color: rgba($color-primary, 0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  @media (max-width: $breakpoint-tablet) {
+    padding: $space-md;
+  }
+}
+
+.footer__card-head {
+  margin-bottom: 20px;
+}
+
+.footer__card-eng-title {
+  margin-bottom: $space-2xs;
+  font-family: $font-family-en;
+  @include typo($font-sm, 600, $line-height-heading, $letter-spacing-wide);
+  color: $color-secondary-light;
+  text-transform: uppercase;
+}
+
+.footer__card-title {
+  @include text-title-md;
+  color: $color-white;
+
+  &--phone {
+    @include text-title-lg;
+    letter-spacing: $letter-spacing-normal;
+    color: $color-focus-dark;
+  }
+}
+
+.footer__card-schedule {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.footer__card-schedule-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: $space-xs;
+  border-bottom: 1px dashed rgba($color-border, 0.6);
+
+  &:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+}
+
+.footer__card-text {
+  @include text-body-sm;
+  color: $color-text-white-subtle;
+}
+
+.footer__card-time {
+  @include typo($font-md, 600, $line-height-tight, $letter-spacing-normal);
+  color: $color-white;
+
+  &--off {
+    color: #f87171;
+  }
+}
+
+.footer .badge {
+  margin-left: 6px;
+  background-color: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+}
+
+.footer__card-address {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: $space-md;
+  border-top: 1px solid rgba($color-border, 0.5);
+}
+
+/* 2. 오시는 길 카드 상세 */
+.footer__card-map {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  margin-bottom: 14px;
+  width: 100%;
+  height: 140px;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  background: url("../assets/img-map.jpg") no-repeat center center / cover;
+  transition: border-color 0.3s ease;
+
+  &::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(15, 23, 42, 0.4);
+    @include typo($font-xss, 600, $line-height-none);
+    color: $color-white;
+    transition: background-color 0.3s ease;
+    content: "지도 바로가기 ↗";
+  }
+
+  &:hover::after {
+    background-color: rgba(15, 23, 42, 0.1);
+  }
+}
+
+.footer__card-traffic {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.footer__card-traffic-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  strong {
+    padding: $space-2xs $space-xs;
+    border-radius: $radius-xs;
+    background-color: rgba($color-text-white-subtle, 0.15);
+    @include typo($font-sm, 700, $line-height-none);
+    color: $color-text-white-subtle;
+    white-space: nowrap;
+  }
+}
+
+/* 3. 빠른 예약 카드 버튼 */
+.footer__card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+  margin-top: auto;
+}
+
+.footer__card-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: $space-xs;
+  min-height: 48px;
+  padding: 0 $space-md;
+  border-radius: $radius-sm;
+  @include typo($font-sm, 700, $line-height-none);
+
+  &--kakao {
+    background-color: #fee500;
+    color: $color-text-dark;
+  }
+
+  &--naver {
+    background-color: #03c75a;
+    color: $color-white;
+  }
+}
+
+/* 4. 채널 카드 SNS */
+.footer__card-sns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.footer__card-sns-link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba($color-border, 0.3);
+  border-radius: 50%;
+  background-color: rgba($color-border, 0.2);
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* --- Footer Legal & Copyright (약관, 카피라이트) --- */
+.footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-top: $space-xl;
+  border-top: 1px solid rgba($color-border, 0.5);
+
+  @media (max-width: $breakpoint-tablet) {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: $space-md;
+  }
+}
+
+.footer__legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-sm;
+}
+
+.footer__legal-item {
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: $space-2xs $space-sm;
+    @include text-body-sm;
+    color: $color-text-white-subtle;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+
+    &:hover {
+      color: $color-white;
+      font-weight: 600;
+    }
+
+    &.highlight {
+      color: $color-focus-dark;
+    }
+  }
+}
+
+.footer__legal-copy {
+  display: flex;
+  align-items: center;
+  gap: $space-md;
+}
+
+.footer__legal-logo {
+  height: 32px;
+  opacity: 0.6;
+  filter: brightness(0) invert(1);
+  transition: opacity 0.2s ease;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.footer__legal-text {
+  font-family: $font-family-en;
+  @include text-caption;
+  color: $color-text-light;
+}

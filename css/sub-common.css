@@ -1,0 +1,231 @@
+@charset "UTF-8";
+/* ==========================================
+   Sub-Common CSS (모든 서브페이지 공통 비주얼 & 레이아웃)
+   ========================================== */
+.subpage-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding-top: clamp(160px, 9.72vw + 113px, 230px);
+  padding-bottom: clamp(80px, 9.72vw + 33px, 150px);
+  overflow: hidden;
+}
+
+.subpage-hero__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(32px, 3.89vw + 13px, 60px);
+  width: 100%;
+}
+
+.subpage-hero__title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.subpage-hero__title--english {
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.disease-text-wrap {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section-title::before {
+  position: absolute;
+  top: -12px;
+  left: 0;
+  z-index: 2;
+  width: 50px;
+  height: 4px;
+  background-color: #00a88f;
+  content: "";
+}
+
+/* Disease Navigation Component (질환 페이지 공통 탭 네비게이션) */
+.disease-nav {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px;
+  gap: 8px;
+  box-sizing: border-box;
+  border-radius: 9999px;
+  background-color: #f9fbfd;
+}
+.disease-nav__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #222;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  cursor: pointer;
+}
+
+.disease-nav__item--active .disease-nav__link,
+.disease-nav__link--active {
+  background-color: #00a88f;
+  color: #fff;
+}
+
+.disease-nav__item--active .disease-nav__link:hover,
+.disease-nav__link--active:hover {
+  color: #fff;
+}
+
+.disease-overview.container {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(40px, 11.11vw - 13px, 80px);
+}
+
+.causes {
+  background-color: #f9fbfd;
+}
+
+.causes__wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: #fff;
+  border-radius: 24px;
+  overflow: hidden;
+}
+@media (max-width: 768px) {
+  .causes__wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+
+.causes-text__wrapper {
+  padding: clamp(20px, 3vw + 6px, 42px) clamp(24px, 3.8vw + 7px, 52px);
+}
+
+.causes-text__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.causes-text__item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #eef2f6;
+}
+.causes-text__item:last-child {
+  border-bottom: none;
+}
+.causes-text__item::before {
+  content: "";
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: url("../disease/disease_assets/check.svg") no-repeat center center #1b2d5a;
+}
+
+.causes-text__desc {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #222;
+}
+
+.causes-image__wrap {
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+@media (max-width: 768px) {
+  .causes-image__wrap {
+    aspect-ratio: 16/9;
+  }
+}
+
+/* 대표 증상 */
+.symptoms {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: clamp(24px, 5.5vw - 18px, 48px);
+  align-items: start;
+}
+@media (max-width: 1200px) {
+  .symptoms {
+    grid-template-columns: 1fr;
+  }
+}
+
+.symptoms__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
+  -moz-column-gap: 24px;
+       column-gap: 24px;
+  row-gap: clamp(20px, 12vw - 72px, 72px);
+}
+@media (max-width: 1200px) {
+  .symptoms__list {
+    grid-template-columns: repeat(2, 1fr);
+    -moz-column-gap: 20px;
+         column-gap: 20px;
+  }
+}
+
+.symptoms__card {
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(27, 45, 90, 0.05);
+}
+
+.symptoms__img-wrapper {
+  aspect-ratio: 16/10;
+  width: 100%;
+}
+
+.symptoms__img-wrapper img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+
+.symptoms__text {
+  padding: 20px 24px;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #222;
+}
+@media (max-width: 768px) {
+  .symptoms__text {
+    padding: 16px;
+  }
+}
+
+.treatment {
+  position: relative;
+  overflow: hidden;
+  background-color: #f9fbfd;
+}
