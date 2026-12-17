@@ -1,0 +1,160 @@
+$font-family-base: "Pretendard Variable", "Pretendard", sans-serif;
+$font-family-en: "Outfit", sans-serif;
+
+$color-primary: #1b2d5a;
+$color-secondary: #2f5fa7;
+$color-secondary-light: #e0f6f3;
+$color-accent: #fdb608;
+$color-tertiary: #00a88f;
+$color-bg-light: #f9fbfd;
+$color-border: #eef2f6;
+$color-border-default: rgba($color-secondary, 0.15);
+$color-border-disabled: rgba($color-secondary, 0.1);
+$color-white: #fff;
+$color-text-dark: #222;
+$color-text-light: #666;
+$color-text-white-subtle: rgba(255, 255, 255, 0.85);
+$color-alert-light: #fff0f0;
+$color-disabled: #a0aec0;
+// 다크 배경/헤더용 포커스 링 색상
+$color-focus-dark: #38bdf8;
+$color-nav-bg: #acbac9;
+
+$shadow-sm: 0 4px 12px rgba($color-primary, 0.04);
+$shadow-md: 0 8px 24px rgba($color-primary, 0.05);
+$shadow-lg: 0 12px 30px rgba($color-primary, 0.08);
+$shadow-xl: 0 20px 40px rgba($color-primary, 0.15);
+$shadow-primary: 0 8px 20px rgba($color-secondary, 0.15);
+
+//감속 애니메이션효과
+$ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+$font-xs: 0.75rem; // 12px
+$font-xss: 0.8125rem; // 13px
+$font-sm: 0.875rem; // 14px
+$font-md: 0.9375rem; // 15px
+$font-base: 1rem; // 16px
+$font-lg: 1.125rem; // 18px
+$font-xl: 1.25rem; // 20px
+$font-2xl: 1.5rem; // 24px
+$font-3xl: 1.875rem; // 30px
+$font-4xl: 2.25rem; // 36px
+$font-5xl: 3.125rem; // 50px
+
+$line-height-none: 1; // 단일 행 UI 컴포넌트 (버튼, 뱃지, 탭 링크)
+$line-height-tight: 1.25; // 대형 디스플레이 및 히어로 타이틀 ($font-3xl ~ $font-5xl)
+$line-height-heading: 1.35; // 섹션 제목 및 카드 타이틀 ($font-lg ~ $font-2xl)
+$line-height-body: 1.5; // 기본 본문, 테이블 셀, 리스트 ($font-sm ~ $font-base)
+$line-height-loose: 1.7; // 2줄 이상의 장문 설명문, 긴 줄글 본문
+
+// Letter Spacing System (Pretendard 국문 시각 보정 및 Tailwind/Material 영문 표준 규격)
+$letter-spacing-tight: -0.03em; // 대형 디스플레이($font-3xl ~ $font-5xl): 큰 폰트의 글자 간 시각적 여백을 조여 응집력 확보
+$letter-spacing-base: -0.02em; // 국문 기본 본문 및 중형 제목($font-sm ~ $font-2xl): Pretendard/KRDS 국문 표준 자간 (-2%)
+$letter-spacing-normal: 0; // 소형 캡션($font-xs), 숫자(전화번호/통계), 영문 일반 텍스트: 좁은 자간으로 인한 글자 뭉침 방지
+$letter-spacing-wide: 0.05em; // 영문 서브 타이틀 및 워터마크: 영문 가독성 확보 표준 (Tailwind wider 규격, +5%)
+$letter-spacing-widest: 0.1em; // 영문 대문자(UPPERCASE) 라벨/아이브로우: 대문자 블록 현상 방지 표준 (Tailwind widest 규격, +10%)
+
+// Spacing System (8pt Grid 기반 간격 토큰)
+$space-2xs: 4px;
+$space-xs: 8px;
+$space-sm: 12px;
+$space-md: 16px;
+$space-ml: 20px;
+$space-lg: 24px;
+$space-xl: 32px;
+$space-2xl: 40px;
+$space-3xl: 48px;
+
+$radius-xs: 4px; // 미세 칩, 라벨 태그, 툴팁
+$radius-sm: 8px; // 버튼, 인풋, 드롭다운 메뉴
+$radius-md: 12px; // 소형 카드, 리스트 박스, 테이블
+$radius-lg: 16px; // 일반 카드, 이미지 래퍼, 모달
+$radius-xl: 24px; // 대형 컨테이너, 헤더 플로팅 바, 인트로 카드
+$radius-pill: 9999px; // 알약형 캡슐 태그, 탭 버튼, 원형 버튼
+
+$breakpoint-mobile: 480px;
+$breakpoint-small: 640px;
+$breakpoint-tablet: 768px;
+$breakpoint-large-tablet: 960px;
+$breakpoint-desktop: 1200px;
+
+// 타이포그래피 베이스 믹스인
+@mixin typo($size: $font-base,
+  $weight: 500,
+  $line-height: $line-height-body,
+  $tracking: null) {
+  font-size: $size;
+  font-weight: $weight;
+  line-height: $line-height;
+
+  @if $tracking !=null {
+    letter-spacing: $tracking;
+  }
+}
+
+@mixin text-display {
+  @include typo($font-4xl, 800, $line-height-heading, $letter-spacing-tight);
+}
+
+@mixin text-display-num {
+  @include typo($font-4xl, 800, $line-height-none, $letter-spacing-normal);
+}
+
+@mixin text-title-lg {
+  @include typo($font-2xl, 800, $line-height-heading);
+}
+
+@mixin text-title-md {
+  @include typo($font-xl, 700, $line-height-heading);
+}
+
+@mixin text-btn {
+  @include typo($font-base, 700, $line-height-none);
+}
+
+@mixin text-label-lg {
+  @include typo($font-base, 600, $line-height-none);
+}
+
+@mixin text-body-lg {
+  @include typo($font-base, 700, $line-height-body);
+}
+
+@mixin text-body-base {
+  @include typo($font-base, 500, $line-height-body);
+}
+
+@mixin text-body-md {
+  @include typo($font-md, 600, $line-height-body);
+}
+
+@mixin text-body-sm {
+  @include typo($font-sm, 500, $line-height-body);
+}
+
+@mixin text-caption {
+  @include typo($font-xss, 500, $line-height-body, $letter-spacing-normal);
+}
+
+@mixin text-badge {
+  @include typo($font-xs, 700, $line-height-none, $letter-spacing-normal);
+}
+
+@mixin glass($blur: 12px, $bg-opacity: 0.12, $border-opacity: 0.25) {
+  border: 1px solid rgba($color-white, $border-opacity);
+  background-color: rgba($color-white, $bg-opacity);
+  -webkit-backdrop-filter: blur($blur);
+  backdrop-filter: blur($blur);
+}
+
+@mixin hero-overlay($bg-url) {
+  background-color: $color-primary;
+  background-image:
+    linear-gradient(135deg,
+      rgba(15, 26, 60, 0.85) 0%,
+      rgba(10, 19, 41, 0.9) 100%),
+    url($bg-url);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}

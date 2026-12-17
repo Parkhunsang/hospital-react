@@ -1,0 +1,159 @@
+@use "variables" as *;
+
+/* ==========================================
+   LNB (서브페이지 로컬 네비게이션 / 로케이션 바)
+   ========================================== */
+.lnb {
+  width: 100%;
+  border-bottom: 1px solid $color-border;
+  background-color: $color-white;
+}
+
+.lnb .container {
+  display: flex;
+  align-items: center;
+  height: 56px;
+}
+
+.lnb__list {
+  display: flex;
+  height: 100%;
+}
+
+.lnb__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 200px;
+  border-right: 1px solid $color-border;
+
+  &--home {
+    min-width: auto;
+    border-left: 1px solid $color-border;
+  }
+}
+
+.lnb__home-link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 56px;
+  height: 100%;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: $color-bg-light;
+  }
+}
+
+.lnb__button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0 $space-lg;
+  background-color: transparent;
+  @include typo($font-md, 600, $line-height-heading);
+  color: $color-text-dark;
+  text-align: left;
+  transition: background-color 0.2s ease;
+
+  &::after {
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid $color-text-light;
+    border-bottom: 2px solid $color-text-light;
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform 0.25s ease;
+    content: "";
+  }
+}
+
+.lnb__sub-list {
+  position: absolute;
+  top: calc(100% + 1px);
+  left: -1px;
+  z-index: 10;
+  display: flex;
+  visibility: hidden;
+  flex-direction: column;
+  width: calc(100% + 2px);
+  padding: $space-xs 0;
+  border: 1px solid $color-border;
+  background-color: $color-white;
+  box-shadow: $shadow-md;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    visibility 0.25s ease;
+}
+
+.lnb__sub-item {
+  width: 100%;
+}
+
+.lnb__sub-link {
+  display: block;
+  width: 100%;
+  padding: $space-sm $space-lg;
+  @include text-body-sm;
+  color: $color-text-light;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    background-color: $color-nav-bg;
+    color: $color-primary;
+  }
+
+  &--active {
+    background-color: $color-nav-bg;
+    font-weight: 700;
+    color: $color-primary;
+  }
+}
+
+.lnb__item--open {
+  .lnb__button::after {
+    transform: translateY(2px) rotate(225deg);
+  }
+
+  .lnb__sub-list {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Media Queries - Start */
+@media (max-width: $breakpoint-small) {
+  .lnb__list {
+    width: 100%;
+  }
+
+  .lnb__item {
+    flex: 1;
+    min-width: 0;
+
+    &--home {
+      flex: 0 0 auto;
+    }
+  }
+
+  .lnb__home-link {
+    width: 48px;
+  }
+
+  .lnb__button {
+    padding: 0 $space-sm;
+    font-size: $font-sm;
+  }
+
+  .lnb__sub-link {
+    padding: $space-sm;
+  }
+}
+/* Responsive Media Queries - End */

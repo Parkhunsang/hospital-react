@@ -1,0 +1,142 @@
+@use "variables" as *;
+/* ==========================================
+   Mobile Drawer (모바일 서랍형 네비게이션)
+   ========================================== */
+
+.drawer {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  z-index: 10001;
+  display: flex;
+  visibility: hidden;
+  flex-direction: column;
+  justify-content: space-between;
+  width: min(1200px, calc(100% - 40px));
+  max-height: calc(100vh - 110px);
+  max-height: calc(100dvh - 110px);
+  padding: $space-ml;
+  border: 1px solid rgba($color-white, 0.12);
+  border-radius: $radius-xl;
+  background-color: $color-nav-bg;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  opacity: 0;
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+
+  &--active {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.drawer__body {
+  flex: 1;
+  overflow-y: auto;
+}
+
+//메인메뉴 (ul태그)
+.drawer__list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+//li태그
+.drawer__item {
+  display: flex;
+  flex-direction: column;
+}
+
+//a 태그 컨테이너 ("x"포함)
+.drawer__accordion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: $space-sm;
+}
+
+//a태그
+.drawer__link {
+  @include typo($font-base, 500, $line-height-none);
+  color: $color-white;
+  transition: color 0.2s ease;
+}
+
+.drawer__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background-color: transparent;
+  color: $color-white;
+  cursor: pointer;
+
+  svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    transition: transform 0.3s ease;
+  }
+
+  &--active svg {
+    transform: rotate(180deg);
+  }
+}
+
+//서브메뉴(ul태그)
+.drawer__sub-list {
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 0;
+  padding: 0 $space-sm;
+  opacity: 0;
+  transition:
+    max-height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.3s ease,
+    padding 0.3s ease;
+
+  &--active {
+    max-height: 300px;
+    padding: $space-sm $space-xs;
+    opacity: 1;
+  }
+}
+
+//li태그
+.drawer__sub-item {
+  width: 100%;
+}
+
+//a태그
+.drawer__sub-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: $space-xs $space-sm;
+  @include typo($font-md, 500, $line-height-body);
+  color: $color-white;
+}
+
+//서브 메뉴 내 하단 영역(footer)
+.drawer__footer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding-top: $space-ml;
+  border-top: 1px solid $color-border;
+}
+
+.drawer__btn {
+  width: 100%;
+}
