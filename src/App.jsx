@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './styles/main.scss'
 import IntroDoor from './components/home/IntroDoor'
+import FastDiagnosis from './components/home/FastDiagnosis'
 import './App.css'
 
 function App() {
@@ -8,7 +9,7 @@ function App() {
   return (
     <>
       <IntroDoor />
-      <h1>코어업 척추통증센터</h1>
+      <FastDiagnosis />
     </>
   )
 }
