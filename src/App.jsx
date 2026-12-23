@@ -1,19 +1,18 @@
-import { useState } from 'react'
-import './styles/main.scss'
-import IntroDoor from './components/home/IntroDoor'
-import FastDiagnosis from './components/home/FastDiagnosis'
-import News from './components/home/News'
-import './App.css'
+import { useState } from "react";
+import "./styles/main.scss";
+import IntroDoor from "./components/home/IntroDoor";
+import FastDiagnosis from "./components/home/FastDiagnosis";
+import NewsTab from "./components/home/NewsTab";
+import "./App.css";
 
 function App() {
-
   return (
     <>
       <IntroDoor />
       <FastDiagnosis />
-      <News />
+      <NewsTab />
     </>
-  )
+  );
 }
 
-export default App
+export default App;

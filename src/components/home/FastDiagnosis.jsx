@@ -1,6 +1,6 @@
-import { diagnosisSteps } from "../../data/diagnosisSteps";
+import { diagnosisStep } from "../../data/diagnosisStep";
 
-function DiagnosisStepCard({ image, alt, title, desc }) {
+function FastDiagnosisStep({ id, title, desc, image, alt }) {
     return (
         <li className="fast-diagnosis__step">
             <div className="fast-diagnosis__image-container">
@@ -34,24 +34,20 @@ function FastDiagnosis() {
                     </h2>
                     <a
                         className="fast-diagnosis__btn-more"
-                        href="./reservation/reservation.html">
-                        <span>진료 예약 및 안내 <i className="arr" aria-hidden="true">→</i>
-                        </span>
+                        href="./reservation/reservation.html"
+                    >
+                        <span
+                        >진료 예약 및 안내 <i className="arr" aria-hidden="true">→</i></span>
                     </a>
                 </div>
                 <div className="fast-diagnosis__con">
                     <ul className="fast-diagnosis__steps">
-                        {
-                            diagnosisSteps.map((step) =>
-                                <DiagnosisStepCard
-                                    key={step.id}
-                                    image={step.image}
-                                    alt={step.alt}
-                                    title={step.title}
-                                    desc={step.desc}
-                                />
+                        {diagnosisStep.map((step) => {
+                            return (
+                                <FastDiagnosisStep
+                                    key={step.id} title={step.title} desc={step.desc} image={step.image} alt={step.alt}></FastDiagnosisStep>
                             )
-                        }
+                        })}
                     </ul>
                 </div>
             </div>
